@@ -6,42 +6,42 @@
 
 ```bash
 npm install
-npm start        # http://localhost:3000
+npm start        # http://localhost:3001
 ```
 
 环境变量：
 
-| 变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| `PORT` | `3000` | 监听端口 |
-| `BASE_URL` | `http://localhost:3000` | 响应中图片、视频地址的域名前缀。真机或 Android 模拟器联调时改成局域网地址，如 `http://192.168.1.10:3000` |
-| `JWT_SECRET` | `clwy-app-server-dev-secret` | 签发 token 的密钥 |
+| 变量         | 默认值                       | 说明                                                                                                     |
+| ------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `PORT`       | `3000`                       | 监听端口                                                                                                 |
+| `BASE_URL`   | `http://localhost:3001`      | 响应中图片、视频地址的域名前缀。真机或 Android 模拟器联调时改成局域网地址，如 `http://192.168.1.10:3000` |
+| `JWT_SECRET` | `clwy-app-server-dev-secret` | 签发 token 的密钥                                                                                        |
 
 内置账号：`admin` / `123123`（邮箱 `admin@clwy.cn`）。
 
 ## 接口
 
-| 方法 | 路径 | 鉴权 | 说明 |
-| --- | --- | --- | --- |
-| GET | `/` | 否 | 首页：推荐课程、热门课程、入门课程 |
-| GET | `/categories` | 否 | 分类列表 |
-| GET | `/categories/{id}` | 否 | 分类下的课程，`page`、`limit` 分页 |
-| GET | `/courses/{id}` | 可选 | 课程详情，带 token 时返回 `liked` |
-| GET | `/chapters/{id}` | 否 | 章节详情 |
-| GET | `/articles` | 否 | 通知列表，`page`、`limit` 分页 |
-| GET | `/articles/{id}` | 否 | 通知详情 |
-| GET | `/search` | 否 | 按课程名搜索，`q`、`page`、`limit` |
-| GET | `/settings` | 否 | 系统信息 |
-| POST | `/auth/sign_up` | 否 | 注册，201，返回 `data.token` |
-| POST | `/auth/sign_in` | 否 | 登录，`login` 可为用户名或邮箱 |
-| GET | `/users/me` | 必需 | 当前登录用户 |
-| PUT | `/users/info` | 必需 | 更新昵称、性别、公司、简介、头像 |
-| PUT | `/users/account` | 必需 | 校验 `currentPassword` 后更新邮箱、用户名、密码 |
-| DELETE | `/users/me` | 必需 | 注销账户 |
-| GET | `/teachers/{id}` | 否 | 教师详情 |
-| GET | `/likes` | 必需 | 当前用户已赞课程 |
-| POST | `/likes` | 必需 | 点赞 / 取消赞，返回最新 `likesCount` |
-| POST | `/uploads/image` | 必需 | 上传图片，multipart 字段名 `file` |
+| 方法   | 路径               | 鉴权 | 说明                                            |
+| ------ | ------------------ | ---- | ----------------------------------------------- |
+| GET    | `/`                | 否   | 首页：推荐课程、热门课程、入门课程              |
+| GET    | `/categories`      | 否   | 分类列表                                        |
+| GET    | `/categories/{id}` | 否   | 分类下的课程，`page`、`limit` 分页              |
+| GET    | `/courses/{id}`    | 可选 | 课程详情，带 token 时返回 `liked`               |
+| GET    | `/chapters/{id}`   | 否   | 章节详情                                        |
+| GET    | `/articles`        | 否   | 通知列表，`page`、`limit` 分页                  |
+| GET    | `/articles/{id}`   | 否   | 通知详情                                        |
+| GET    | `/search`          | 否   | 按课程名搜索，`q`、`page`、`limit`              |
+| GET    | `/settings`        | 否   | 系统信息                                        |
+| POST   | `/auth/sign_up`    | 否   | 注册，201，返回 `data.token`                    |
+| POST   | `/auth/sign_in`    | 否   | 登录，`login` 可为用户名或邮箱                  |
+| GET    | `/users/me`        | 必需 | 当前登录用户                                    |
+| PUT    | `/users/info`      | 必需 | 更新昵称、性别、公司、简介、头像                |
+| PUT    | `/users/account`   | 必需 | 校验 `currentPassword` 后更新邮箱、用户名、密码 |
+| DELETE | `/users/me`        | 必需 | 注销账户                                        |
+| GET    | `/teachers/{id}`   | 否   | 教师详情                                        |
+| GET    | `/likes`           | 必需 | 当前用户已赞课程                                |
+| POST   | `/likes`           | 必需 | 点赞 / 取消赞，返回最新 `likesCount`            |
+| POST   | `/uploads/image`   | 必需 | 上传图片，multipart 字段名 `file`               |
 
 鉴权方式：`Authorization: Bearer <token>`，JWT（HS256，7 天有效期）。
 

@@ -1,12 +1,13 @@
-const categories = require('./data/categories.json');
-const courses = require('./data/courses.json');
-const chapters = require('./data/chapters.json');
-const articles = require('./data/articles.json');
-const users = require('./data/users.json');
-const settings = require('./data/settings.json');
-const { now } = require('./utils/time');
+const categories = require("./data/categories.json");
+const courses = require("./data/courses.json");
+const chapters = require("./data/chapters.json");
+const articles = require("./data/articles.json");
+const users = require("./data/users.json");
+const settings = require("./data/settings.json");
+const { now } = require("./utils/time");
 
-const DEFAULT_AVATAR = 'http://localhost:3000/uploads/images/avatar-default.png';
+const DEFAULT_AVATAR =
+  "http://localhost:3001/uploads/images/avatar-default.png";
 
 // userId -> Set(courseId)，初始数据来自文档：课程详情示例中 admin 已赞课程 2
 const likes = new Map([[1, new Set([1, 2])]]);
@@ -33,7 +34,10 @@ function findUser(id) {
 
 function findUserByLogin(login) {
   const key = String(login).toLowerCase();
-  return users.find((item) => item.username.toLowerCase() === key || item.email.toLowerCase() === key);
+  return users.find(
+    (item) =>
+      item.username.toLowerCase() === key || item.email.toLowerCase() === key,
+  );
 }
 
 function findUserByEmail(email) {
@@ -87,8 +91,8 @@ function createUser({ email, username, nickname, password }) {
     nickname,
     avatar: DEFAULT_AVATAR,
     sex: 0,
-    company: '',
-    bio: '',
+    company: "",
+    bio: "",
     role: 0,
     createdAt: timestamp,
     updatedAt: timestamp,

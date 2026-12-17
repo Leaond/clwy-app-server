@@ -5,7 +5,7 @@
     "username": "admin",
     "password": "123123",
     "nickname": "刘东",
-    "avatar": "http://localhost:3000/uploads/images/avatar-admin.png",
+    "avatar": "http://localhost:3001/uploads/images/avatar-admin.png",
     "sex": 0,
     "company": "CEO / 长乐未央公司",
     "bio": "1987年生于湖北。2007年大学毕业后，先后在教育部门、美企、国内互联网公司从事开发工作，历任研发工程师、CTO、COO等职务。2013年创办了长乐未央公司，任职CEO。\n\n擅长使用Ruby、PHP、Node.js、Python等开发后端程序。擅长HTML 5、CSS 3、原生JavaScript、jQuery、Vue.js、React开发。 擅长微信公众号、小程序开发。擅长使用React Native开发iOS、Android原生App。\n\n对编程、AI和机器人都有深厚的兴趣，觉得做开发非常快乐，能创造梦想中的产品是一件非常有幸福感的事情。喜爱阅读，尤其是历史相关的书籍。喜欢音乐，钢琴、Ukulele都能简单自娱自乐。爱好旅行和美食，人生梦想之一是希望能带着妻子吃遍全世界。",
