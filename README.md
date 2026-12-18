@@ -45,6 +45,8 @@ npm start        # http://localhost:3001
 
 鉴权方式：`Authorization: Bearer <token>`，JWT（HS256，7 天有效期）。
 
+浏览器直接访问 `/articles/{id}`、`/articles/{id}/info` 时返回带样式的 HTML 文章预览页（按 `Accept` 是否含 `text/html` 判断）；App 客户端及接口测试工具（`Accept` 为 `application/json`、`*/*` 或未设置）仍返回 JSON。
+
 原始接口文档保存在 `docs/apifox/`。
 
 ## 数据
